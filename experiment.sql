@@ -1,13 +1,9 @@
--- ============================
--- Reset Previous Tables if Exist
--- ============================
+
 DROP VIEW IF EXISTS view_courses;
 DROP TABLE IF EXISTS Courses;
 DROP TABLE IF EXISTS Departments;
 
--- ============================
--- Part A: Create Tables (3NF)
--- ============================
+
 CREATE TABLE Departments (
     dept_id INT PRIMARY KEY,
     dept_name VARCHAR(50) UNIQUE NOT NULL
@@ -20,9 +16,6 @@ CREATE TABLE Courses (
     FOREIGN KEY (dept_id) REFERENCES Departments(dept_id)
 );
 
--- ============================
--- Part B: Insert Sample Data
--- ============================
 INSERT INTO Departments (dept_id, dept_name) VALUES
 (1, 'Computer Science'),
 (2, 'Electrical'),
@@ -42,9 +35,7 @@ INSERT INTO Courses (course_id, course_name, dept_id) VALUES
 (109, 'Embedded Systems', 5),
 (110, 'VLSI Design', 5);
 
--- ============================
--- Part C: Subquery - Departments offering more than 2 courses
--- ============================
+
 SELECT dept_name
 FROM Departments
 WHERE dept_id IN (
@@ -54,9 +45,6 @@ WHERE dept_id IN (
     HAVING COUNT(course_id) > 2
 );
 
--- ============================
--- Part D: Alternative to GRANT (Create VIEW for read-only access)
--- ============================
 CREATE VIEW view_courses AS
 SELECT course_id, course_name, dept_id FROM Courses;
 
